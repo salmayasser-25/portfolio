@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Salma Yasser — ASP.NET Core Backend Developer</title>
+<meta name="description" content="Portfolio of Salma Yasser, ASP.NET Core backend developer specializing in MVC, Entity Framework Core, and SQL Server." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F5F7FA;
+    --bg-alt:#ECEFF4;
+    --panel:#FFFFFF;
+    --ink:#10172A;
+    --ink-soft:#4B5469;
+    --primary:#1B2A41;
+    --accent:#E0A458;
+    --accent-soft:#F3DDB8;
+    --teal:#2EC4B6;
+    --line:#C9D2DE;
+    --radius:10px;
+    --mono: 'IBM Plex Mono', 'Courier New', monospace;
+    --sans: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
+  img,svg{max-width:100%;display:block;}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px;}
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(245,247,250,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .navbar{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 28px; max-width:1080px; margin:0 auto;
+  }
+  .logo{
+    font-family:var(--mono); font-weight:700; font-size:1.05rem;
+    color:var(--primary); letter-spacing:0.02em;
+    display:flex; align-items:center; gap:8px;
+  }
+  .logo .dot{color:var(--accent);}
+  nav.links{display:flex; gap:28px;}
+  nav.links a{
+    font-family:var(--mono); font-size:0.82rem; text-transform:uppercase;
+    letter-spacing:0.06em; text-decoration:none; color:var(--ink-soft);
+    transition:color .15s ease;
+  }
+  nav.links a:hover{color:var(--primary);}
+  .nav-cta{
+    font-family:var(--mono); font-size:0.78rem; text-transform:uppercase;
+    letter-spacing:0.05em; text-decoration:none;
+    border:1px solid var(--primary); color:var(--primary);
+    padding:8px 16px; border-radius:6px; transition:all .15s ease;
+  }
+  .nav-cta:hover{background:var(--primary); color:#fff;}
+  .menu-btn{display:none; background:none; border:none; cursor:pointer; padding:6px;}
+  .menu-btn span{display:block; width:22px; height:2px; background:var(--primary); margin:5px 0;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:88px 0 70px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:50px; align-items:center;
+  }
+  .eyebrow{
+    font-family:var(--mono); font-size:0.8rem; letter-spacing:0.12em;
+    color:var(--teal); text-transform:uppercase; margin:0 0 14px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:''; width:24px; height:1px; background:var(--teal); display:inline-block;}
+  h1.title{
+    font-family:var(--mono); font-weight:700; font-size:clamp(2.1rem, 5vw, 3.1rem);
+    line-height:1.12; margin:0 0 18px; color:var(--primary); letter-spacing:-0.01em;
+  }
+  h1.title .accent{color:var(--accent);}
+  .lede{
+    font-size:1.08rem; color:var(--ink-soft); max-width:480px; margin:0 0 30px;
+  }
+  .hero-actions{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--mono); font-size:0.85rem; text-decoration:none;
+    padding:13px 22px; border-radius:7px; letter-spacing:0.02em;
+    display:inline-flex; align-items:center; gap:8px;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary{background:var(--primary); color:#fff;}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 8px 20px rgba(27,42,65,0.25);}
+  .btn-outline{border:1px solid var(--line); color:var(--ink);}
+  .btn-outline:hover{border-color:var(--primary); transform:translateY(-2px);}
+
+  /* schema diagram */
+  .schema{
+    background:var(--panel); border:1px solid var(--line); border-radius:14px;
+    padding:26px 22px; position:relative; min-height:340px;
+    box-shadow:0 20px 50px -25px rgba(27,42,65,0.25);
+  }
+  .schema-label{
+    font-family:var(--mono); font-size:0.7rem; color:var(--ink-soft);
+    text-transform:uppercase; letter-spacing:0.1em; margin-bottom:14px; display:block;
+  }
+  svg.diagram{width:100%; height:auto; overflow:visible;}
+  .node-box{fill:var(--bg-alt); stroke:var(--line); stroke-width:1.4;}
+  .node-box.highlight{fill:#FFF9EF; stroke:var(--accent);}
+  .node-title{font-family:var(--mono); font-weight:600; font-size:11px; fill:var(--primary);}
+  .node-field{font-family:var(--mono); font-size:9px; fill:var(--ink-soft);}
+  .fk-line{stroke:var(--teal); stroke-width:1.5; fill:none; stroke-dasharray:4 3;}
+  .fk-tag{font-family:var(--mono); font-size:8px; fill:var(--teal); text-transform:uppercase;}
+
+  .reveal-line{stroke-dasharray:300; stroke-dashoffset:300; animation:draw 1.6s ease forwards;}
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+  @media (prefers-reduced-motion: reduce){ .reveal-line{animation:none; stroke-dashoffset:0;} }
+
+  /* ---------- SECTION shells ---------- */
+  section{padding:64px 0;}
+  .section-head{margin-bottom:38px;}
+  .tag{
+    font-family:var(--mono); font-size:0.75rem; letter-spacing:0.12em;
+    text-transform:uppercase; color:var(--accent); margin:0 0 8px; display:block;
+  }
+  h2.section-title{
+    font-family:var(--mono); font-size:1.7rem; color:var(--primary); margin:0; font-weight:700;
+  }
+  .alt{background:var(--bg-alt); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:46px; align-items:start;}
+  .about-text p{color:var(--ink-soft); margin:0 0 16px; font-size:1.02rem;}
+  .stat-row{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:10px;}
+  .stat{
+    background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:18px 14px; text-align:center;
+  }
+  .stat b{display:block; font-family:var(--mono); font-size:1.6rem; color:var(--primary);}
+  .stat span{font-size:0.78rem; color:var(--ink-soft); text-transform:uppercase; letter-spacing:0.04em;}
+
+  /* ---------- SKILLS ---------- */
+  .skill-cols{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:26px;}
+  .skill-group{background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:20px;}
+  .skill-group h3{
+    font-family:var(--mono); font-size:0.85rem; color:var(--primary); margin:0 0 14px;
+    text-transform:uppercase; letter-spacing:0.05em;
+    border-bottom:1px dashed var(--line); padding-bottom:10px;
+  }
+  .pill-row{display:flex; flex-wrap:wrap; gap:8px;}
+  .pill{
+    font-family:var(--mono); font-size:0.76rem; background:var(--bg-alt);
+    border:1px solid var(--line); color:var(--ink); padding:5px 11px; border-radius:5px;
+  }
+  .skill-group:nth-child(1) .pill{border-color:var(--teal); color:var(--primary);}
+
+  /* ---------- EXPERIENCE timeline ---------- */
+  .timeline{position:relative; padding-left:28px; border-left:2px solid var(--line);}
+  .t-item{position:relative; margin-bottom:30px; padding-left:8px;}
+  .t-item::before{
+    content:''; position:absolute; left:-37px; top:4px; width:12px; height:12px;
+    border-radius:50%; background:var(--panel); border:2.5px solid var(--accent);
+  }
+  .t-head{display:flex; gap:14px; align-items:baseline; flex-wrap:wrap; margin-bottom:8px;}
+  .t-head h3{font-family:var(--mono); font-size:1.05rem; margin:0; color:var(--primary);}
+  .t-date{font-family:var(--mono); font-size:0.78rem; color:var(--ink-soft);}
+  .t-item ul{margin:0; padding-left:18px; color:var(--ink-soft);}
+  .t-item li{margin-bottom:5px; font-size:0.96rem;}
+
+  /* ---------- PROJECTS ---------- */
+  .project{
+    background:var(--panel); border:1px solid var(--line); border-radius:14px;
+    padding:32px; margin-bottom:28px;
+  }
+  .project.featured{border-color:var(--accent); position:relative;}
+  .project.featured::before{
+    content:'FEATURED'; position:absolute; top:-11px; left:28px;
+    background:var(--accent); color:#fff; font-family:var(--mono); font-size:0.65rem;
+    letter-spacing:0.08em; padding:3px 10px; border-radius:4px;
+  }
+  .project-head{display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; margin-bottom:6px;}
+  .project-head h3{font-family:var(--mono); font-size:1.3rem; color:var(--primary); margin:0;}
+  .repo-link{
+    font-family:var(--mono); font-size:0.78rem; text-decoration:none; color:var(--primary);
+    border:1px solid var(--line); padding:7px 14px; border-radius:6px; white-space:nowrap;
+    display:inline-flex; gap:6px; align-items:center; transition:all .15s ease;
+  }
+  .repo-link:hover{border-color:var(--primary); background:var(--primary); color:#fff;}
+  .stack-row{display:flex; flex-wrap:wrap; gap:7px; margin:12px 0 18px;}
+  .stack-row span{
+    font-family:var(--mono); font-size:0.72rem; background:var(--bg-alt); color:var(--ink-soft);
+    padding:4px 9px; border-radius:4px; border:1px solid var(--line);
+  }
+  .project ul{margin:0; padding-left:20px; color:var(--ink-soft);}
+  .project li{margin-bottom:7px; font-size:0.95rem;}
+
+  /* ---------- EDUCATION ---------- */
+  .edu-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:26px;
+    display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap;
+  }
+  .edu-card h3{font-family:var(--mono); margin:0 0 6px; color:var(--primary); font-size:1.1rem;}
+  .edu-card p{margin:0; color:var(--ink-soft); font-size:0.92rem;}
+  .edu-date{font-family:var(--mono); font-size:0.8rem; color:var(--ink-soft);}
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer{padding:60px 0 40px; text-align:center;}
+  footer h2{font-family:var(--mono); color:var(--primary); font-size:1.6rem; margin:0 0 12px;}
+  footer p{color:var(--ink-soft); margin:0 0 28px;}
+  .contact-row{display:flex; justify-content:center; gap:16px; flex-wrap:wrap; margin-bottom:34px;}
+  .foot-note{font-family:var(--mono); font-size:0.75rem; color:var(--ink-soft); border-top:1px solid var(--line); padding-top:20px;}
+
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero{padding:60px 0 40px;}
+    .about-grid{grid-template-columns:1fr;}
+    nav.links{display:none;}
+    .menu-btn{display:block;}
+    .nav-cta{display:none;}
+  }
+  @media (max-width:560px){
+    .stat-row{grid-template-columns:1fr 1fr;}
+    .stat-row .stat:last-child{grid-column:1 / -1;}
+    .project-head{flex-direction:column;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="navbar">
+    <a class="logo" href="#top">SY<span class="dot">.</span>dev</a>
+    <nav class="links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+    </nav>
+    <a class="nav-cta" href="#contact">Contact</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Backend Developer</p>
+        <h1 class="title">Salma Yasser builds<br>the layer behind the <span class="accent">screen.</span></h1>
+        <p class="lede">ASP.NET Core &amp; MVC developer focused on clean architecture, EF Core data modeling, and applications that hold up under real relationships — not just demos.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">View Projects →</a>
+          <a class="btn btn-outline" href="https://github.com/salmayasser-25" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-outline" href="mailto:salmays287@gmail.com">Email Me</a>
+        </div>
+      </div>
+
+      <div class="schema">
+        <span class="schema-label">// AeroFly.Web — entity relationships</span>
+        <svg class="diagram" viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg">
+          <!-- connectors -->
+          <path class="fk-line reveal-line" d="M95,55 L95,110" />
+          <path class="fk-line reveal-line" d="M95,150 L95,200" />
+          <path class="fk-line reveal-line" d="M150,75 C220,75 230,75 268,110" />
+          <path class="fk-line reveal-line" d="M150,225 C220,225 230,225 268,190" />
+          <text class="fk-tag" x="100" y="95">FK</text>
+          <text class="fk-tag" x="100" y="180">FK</text>
+          <text class="fk-tag" x="195" y="68">FK</text>
+          <text class="fk-tag" x="195" y="225">FK</text>
+
+          <!-- User -->
+          <rect class="node-box" x="20" y="20" width="150" height="55" rx="6"/>
+          <text class="node-title" x="32" y="38">User</text>
+          <text class="node-field" x="32" y="54">Id, Email, Role</text>
+          <text class="node-field" x="32" y="66">PasswordHash</text>
+
+          <!-- Booking (center, highlighted) -->
+          <rect class="node-box highlight" x="20" y="115" width="150" height="65" rx="6"/>
+          <text class="node-title" x="32" y="135">Booking</text>
+          <text class="node-field" x="32" y="151">UserId, FlightId</text>
+          <text class="node-field" x="32" y="163">Status, PaidAmount</text>
+
+          <!-- RewardAccount -->
+          <rect class="node-box" x="20" y="200" width="150" height="55" rx="6"/>
+          <text class="node-title" x="32" y="218">RewardAccount</text>
+          <text class="node-field" x="32" y="234">UserId, Points</text>
+
+          <!-- Flight -->
+          <rect class="node-box" x="265" y="80" width="80" height="60" rx="6"/>
+          <text class="node-title" x="277" y="100">Flight</text>
+          <text class="node-field" x="277" y="116">AirportId</text>
+          <text class="node-field" x="277" y="128">Price</text>
+
+          <!-- Payment -->
+          <rect class="node-box" x="265" y="160" width="80" height="60" rx="6"/>
+          <text class="node-title" x="277" y="180">Payment</text>
+          <text class="node-field" x="277" y="196">BookingId</text>
+          <text class="node-field" x="277" y="208">StripeRef</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap about-grid">
+      <div class="about-text">
+        <p class="tag">01 — About</p>
+        <h2 class="section-title" style="margin-bottom:18px;">From migrations to UI, end to end.</h2>
+        <p>I'm an Information Technology student at the Egyptian E-Learning University (EELU), graduating in 2027, with six months of hands-on ASP.NET Core training at Eraasoft. I like backend work that has real structure to it — designing schemas, wiring up Entity Framework relationships correctly, and building authentication and authorization that actually holds up.</p>
+        <p>My two flagship projects, an e-commerce platform and AeroFly — a flight booking system with live Stripe payments — were both built independently from database design through to a working, deployed application. I'm currently looking for an ASP.NET Developer internship where I can keep building on real-world projects alongside a team.</p>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><b>6+</b><span>Months Training</span></div>
+        <div class="stat"><b>2</b><span>Full Projects</span></div>
+        <div class="stat"><b>10+</b><span>Tech &amp; Tools</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="tag">02 — Stack</p>
+        <h2 class="section-title">Technical Skills</h2>
+      </div>
+      <div class="skill-cols">
+        <div class="skill-group">
+          <h3>Core .NET</h3>
+          <div class="pill-row">
+            <span class="pill">C#</span><span class="pill">ASP.NET Core</span>
+            <span class="pill">MVC</span><span class="pill">EF Core</span>
+            <span class="pill">LINQ</span><span class="pill">Dependency Injection</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Data &amp; Architecture</h3>
+          <div class="pill-row">
+            <span class="pill">SQL Server</span><span class="pill">Fluent API</span>
+            <span class="pill">SOLID Principles</span><span class="pill">Repository Pattern</span>
+            <span class="pill">CRUD</span><span class="pill">Validation</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Integrations</h3>
+          <div class="pill-row">
+            <span class="pill">Stripe API</span><span class="pill">SMTP / Gmail</span>
+            <span class="pill">Rotativa (PDF)</span><span class="pill">QR Generation</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Frontend &amp; Tools</h3>
+          <div class="pill-row">
+            <span class="pill">HTML / CSS</span><span class="pill">JavaScript</span>
+            <span class="pill">Bootstrap 5</span><span class="pill">AdminLTE</span>
+            <span class="pill">Git / GitHub</span><span class="pill">Visual Studio</span>
+            <span class="pill">Azure</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="tag">03 — Experience</p>
+        <h2 class="section-title">Training &amp; Activities</h2>
+      </div>
+      <div class="timeline">
+        <div class="t-item">
+          <div class="t-head">
+            <h3>ASP.NET Development Trainee — Eraasoft</h3>
+            <span class="t-date">Dec 2025 – May 2026</span>
+          </div>
+          <ul>
+            <li>Completed 6 months of practical ASP.NET Core training.</li>
+            <li>Built web applications using ASP.NET Core and MVC architecture.</li>
+            <li>Applied industry-standard software development practices.</li>
+            <li>Worked across database design and the full application development lifecycle.</li>
+          </ul>
+        </div>
+        <div class="t-item">
+          <div class="t-head">
+            <h3>NASA Space Apps — HR Member</h3>
+            <span class="t-date">Activity</span>
+          </div>
+          <ul><li>Supported the HR team for a global hackathon's local chapter.</li></ul>
+        </div>
+        <div class="t-item">
+          <div class="t-head">
+            <h3>ECPC — Participant</h3>
+            <span class="t-date">Activity</span>
+          </div>
+          <ul><li>Competed in the Egyptian Collegiate Programming Contest.</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="tag">04 — Projects</p>
+        <h2 class="section-title">Selected Work</h2>
+      </div>
+
+      <div class="project featured">
+        <div class="project-head">
+          <h3>AeroFly — Flight Booking System</h3>
+          <a class="repo-link" href="https://github.com/salmayasser-25/AeroFly.Web" target="_blank" rel="noopener">View on GitHub ↗</a>
+        </div>
+        <div class="stack-row">
+          <span>ASP.NET Core MVC</span><span>.NET 8</span><span>SQL Server</span>
+          <span>EF Core</span><span>Stripe API</span><span>Azure</span>
+        </div>
+        <ul>
+          <li>Built a complete flight booking platform with role-based authentication and authorization for Admin and User roles.</li>
+          <li>Integrated real payment processing using the Stripe API for secure transactions.</li>
+          <li>Developed full CRUD operations for managing flights, airports, bookings, and users.</li>
+          <li>Implemented a Reward Points system where users earn points per booking and redeem them for discounts.</li>
+          <li>Designed a responsive UI with Bootstrap 5 and an AdminLTE admin dashboard, with Toastr notifications.</li>
+          <li>Added automated email notifications (confirmation, OTP, password reset) via SMTP.</li>
+          <li>Generated PDF tickets with QR codes using Rotativa.</li>
+          <li>Applied SOLID principles and the Repository Pattern for a clean, maintainable architecture.</li>
+          <li>Deployed on Microsoft Azure with a connected SQL Server database.</li>
+        </ul>
+      </div>
+
+      <div class="project">
+        <div class="project-head">
+          <h3>E-Commerce Web Application</h3>
+        </div>
+        <div class="stack-row">
+          <span>ASP.NET Core</span><span>MVC</span><span>SQL Server</span><span>EF Core</span>
+        </div>
+        <ul>
+          <li>Built a complete e-commerce platform independently, including authentication and authorization.</li>
+          <li>Developed CRUD functionality for product management with input validation and user management.</li>
+          <li>Implemented Login, Shopping Cart, Payment, and Product Management modules.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="tag">05 — Education</p>
+        <h2 class="section-title">Background</h2>
+      </div>
+      <div class="edu-card">
+        <div>
+          <h3>Bachelor of Information Technology</h3>
+          <p>Egyptian E-Learning University (EELU)</p>
+        </div>
+        <span class="edu-date">Expected Graduation: 2027</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Let's build something.</h2>
+    <p>Open to ASP.NET Developer internships and freelance backend work.</p>
+    <div class="contact-row">
+      <a class="btn btn-primary" href="mailto:salmays287@gmail.com">salmays287@gmail.com</a>
+      <a class="btn btn-outline" href="tel:+201018731545">+20 101 873 1545</a>
+      <a class="btn btn-outline" href="https://github.com/salmayasser-25" target="_blank" rel="noopener">github.com/salmayasser-25</a>
+    </div>
+    <p class="foot-note">Assiut, Egypt — © 2026 Salma Yasser Abdulmoneim</p>
+  </div>
+</footer>
+
+</body>
+</html>
